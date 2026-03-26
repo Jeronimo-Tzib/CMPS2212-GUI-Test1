@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cine-SearchPro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="brand">cine<b>searchPro</b></div>
+
+      <div class="search-wrap" data-loading="false">
+        <input id="search-input" type="text" placeholder="type to search..." autocomplete="off" spellcheck="false">
+        <div class="spinner"></div>
+      </div>
+
+      <div class="list-meta" id="status-bar">—</div>
+
+      <!-- results-header -->
+      <div class="results-header" id="results-header">RESULTS</div>
+
+      <template id="result-template">
+        <li class="result-item" tabindex="0">
+          <!-- placeholder div gets replaced by app.js with the actual <img> -->
+          <div class="result-poster-placeholder"></div>
+          <div class="result-info">
+            <div class="result-title"></div>
+            <div class="result-meta"></div>
+          </div>
+          <div class="result-rating"></div>
+        </li>
+      </template>
+
+      <ul id="result-list"></ul>
+
+      <div class="key-hints">
+        <span><kbd>↑↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> select</span>
+        <span><kbd>esc</kbd> clear</span>
+      </div>
+    </aside>
+
+    <main class="detail">
+      <div class="detail-empty" id="detail-empty">
+        <p>select a film</p>
+      </div>
+
+      <div class="detail-content" id="detail-content">
+        <div id="detail-backdrop-wrap"></div>
+
+        <div class="detail-body">
+          <div class="detail-poster-row">
+            <div id="detail-poster-wrap"></div>
+            <div class="detail-meta-block">
+              <h1 id="detail-title"></h1>
+              <p id="detail-tagline"></p>
+              <div id="detail-badges"></div>
+            </div>
+          </div>
+
+          <div class="detail-sections">
+            <div class="section">
+              <span class="section-label">overview</span>
+              <p id="detail-overview"></p>
+            </div>
+            <div class="section">
+              <span class="section-label">cast</span>
+              <div id="detail-cast"></div>
+            </div>
+            <!-- trailer section needed by app.js -->
+            <div class="section">
+              <span class="section-label">trailer</span>
+              <div id="detail-trailer"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
